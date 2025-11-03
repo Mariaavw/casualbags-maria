@@ -1,0 +1,621 @@
+/* --- 1. FONT & RESET DASAR --- */
+:root {
+    /* Warna tema: Coklat Tanah (Elegance), Krem/Broken White (Minimalis), Hijau Tua (Unik/Alam) */
+    --color-primary: #8B4513; /* Saddle Brown - Coklat elegan */
+    --color-secondary: #D2B48C; /* Tan - Warna rotan muda */
+    --color-accent: #38761D; /* Hijau lumut/tua */
+    --color-text: #333333;
+    --color-bg-light: #FBF8F4; /* Krem sangat pucat */
+    --color-bg-dark: #FFFFFF;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-bg-light);
+    line-height: 1.6;
+}
+
+/* Container untuk mengatur lebar konten */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+/* --- 2. TYPOGRAPHY (TULISAN) --- */
+h1, h2 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    margin-bottom: 0.5em;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 3.5rem; /* Besar untuk desktop */
+}
+
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+p {
+    margin-bottom: 1em;
+}
+
+/* Gaya untuk link */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 2em;
+    font-style: italic;
+    color: #666;
+}
+
+/* --- 3. BUTTONS (TOMBOL) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.2s;
+    font-family: var(--font-body);
+}
+
+.primary-btn {
+    background-color: var(--color-primary);
+    color: var(--color-bg-light);
+}
+
+.primary-btn:hover {
+    background-color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+.add-to-cart-btn {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+    width: 100%;
+    padding: 10px;
+    margin-top: auto; /* Agar selalu di bawah */
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg-light);
+}
+
+/* Tombol Buy Now di Desktop disembunyikan */
+.buy-now-btn {
+    display: none;
+    background-color: #25D366; /* WhatsApp Green */
+    color: white;
+    text-align: center;
+    width: 100%;
+}
+
+/* --- 4. HEADER & NAVIGASI --- */
+header {
+    background-color: var(--color-bg-dark);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-primary);
+}
+
+.desktop-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.desktop-nav li {
+    margin-left: 30px;
+}
+
+.desktop-nav a {
+    color: var(--color-text);
+    font-weight: 400;
+    padding: 5px 0;
+    position: relative;
+}
+
+.desktop-nav a:hover {
+    color: var(--color-primary);
+}
+
+/* Garis bawah saat hover */
+.desktop-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width 0.3s;
+}
+
+.desktop-nav a:hover::after {
+    width: 100%;
+}
+
+/* Ikon Keranjang */
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    font-size: 1.5rem;
+    margin-left: 20px;
+    color: var(--color-primary);
+}
+
+#cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--color-accent);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* Menu toggle (hamburger) disembunyikan di desktop */
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-primary);
+}
+
+/* --- 5. KERANJANG BELANJA (CART OVERLAY) --- */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    display: none; /* Disembunyikan secara default */
+    justify-content: flex-end;
+}
+
+.cart-overlay.open {
+    display: flex; /* Ditampilkan saat class 'open' ditambahkan oleh JS */
+}
+
+.cart-content {
+    background-color: var(--color-bg-dark);
+    width: 400px;
+    max-width: 90%;
+    padding: 30px;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 2rem;
+    font-weight: 300;
+    cursor: pointer;
+    color: var(--color-text);
+}
+
+.cart-content h2 {
+    text-align: left;
+    color: var(--color-accent);
+    margin-bottom: 1em;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 3px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-details p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.cart-footer {
+    border-top: 2px solid var(--color-secondary);
+    padding-top: 15px;
+    margin-top: 20px;
+    text-align: right;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.checkout-btn {
+    background-color: var(--color-accent);
+    color: var(--color-bg-light);
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+}
+
+/* --- 6. SECTIONS --- */
+section {
+    padding: 60px 0;
+}
+
+/* HERO SECTION (HOME) */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 20px;
+    background: linear-gradient(to right, var(--color-bg-dark), var(--color-bg-light));
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: right;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ABOUT SECTION */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 20px;
+    background-color: var(--color-bg-dark);
+}
+
+.about .container-text {
+    flex: 2;
+}
+
+.about img {
+    flex: 1;
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.highlight {
+    font-style: italic;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-top: 1.5em;
+}
+
+/* PRODUCT SECTION */
+.products {
+    background-color: var(--color-bg-light);
+    padding: 60px 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: var(--color-bg-dark);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    color: var(--color-accent);
+}
+
+.product-info .price {
+    font-weight: 700;
+    color: var(--color-primary);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.product-info .description {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+
+/* REVIEWS SECTION */
+.reviews {
+    background-color: var(--color-secondary); /* Warna yang lebih berani untuk kontras */
+    color: var(--color-text);
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 30px auto 0;
+}
+
+.review-card {
+    background-color: var(--color-bg-light);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--color-primary);
+}
+
+.review-card .stars {
+    color: gold;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.review-card p {
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.customer-name {
+    font-weight: 600;
+    text-align: right;
+    color: var(--color-primary);
+}
+
+/* CONTACT SECTION */
+.contact {
+    text-align: center;
+    background-color: var(--color-bg-dark);
+    padding: 60px 20px;
+}
+
+.contact-info {
+    margin: 20px 0;
+    font-size: 1.1rem;
+}
+
+.contact-info i {
+    color: var(--color-accent);
+    margin-right: 10px;
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    font-size: 2rem;
+    margin: 0 15px;
+    color: var(--color-primary);
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--color-accent);
+}
+
+
+/* --- 7. FOOTER --- */
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-bg-light);
+    padding: 40px 20px;
+    font-size: 0.9rem;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.footer-info, .footer-links {
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 20px;
+}
+
+.footer-info h4 {
+    color: var(--color-secondary);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-family: var(--font-heading);
+}
+
+.footer-links a {
+    display: block;
+    color: var(--color-bg-light);
+    margin-bottom: 8px;
+}
+
+.footer-links a:hover {
+    color: var(--color-secondary);
+}
+
+
+/* --- 8. MEDIA QUERIES (RESPONSIVE DESIGN) --- */
+
+/* Untuk tablet dan mobile yang lebih besar */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    /* Hero dan About section diubah menjadi vertikal */
+    .hero, .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image, .about img {
+        margin-top: 30px;
+    }
+}
+
+/* Untuk mobile (smartphone) */
+@media (max-width: 768px) {
+    /* Sembunyikan Navigasi Desktop */
+    .desktop-nav {
+        display: none;
+    }
+
+    /* Tampilkan Menu Toggle (Hamburger) */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Tampilkan Tombol Buy Now di Produk */
+    .add-to-cart-btn {
+        display: none; /* Sembunyikan Add to Cart di mobile */
+    }
+
+    .buy-now-btn {
+        display: block; /* Tampilkan Buy Now di mobile */
+    }
+
+    /* Navigasi Mobile (overlay) */
+    header .container {
+        padding: 0 15px;
+    }
+
+    header nav.mobile-nav {
+        display: block;
+        position: absolute;
+        top: 70px; /* Di bawah header */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-bg-dark);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 20px 0;
+        z-index: 999;
+    }
+    
+    header nav.mobile-nav ul {
+        list-style: none;
+        display: block;
+        text-align: center;
+    }
+
+    header nav.mobile-nav li {
+        margin: 15px 0;
+    }
+
+    header nav.mobile-nav a {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: var(--color-primary);
+    }
+    
+    /* Perubahan di Hero Section */
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    /* Footer di mobile */
+    footer .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-info, .footer-links {
+        min-width: 100%;
+    }
+
+    .footer-links a {
+        margin-bottom: 5px;
+    }
+}
